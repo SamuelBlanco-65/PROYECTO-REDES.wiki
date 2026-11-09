@@ -7,8 +7,6 @@
 ## 9.2 Enlace a la conversación
 https://share.gemini.google/lSevFgBdrmRw
 
-## 9.3 Instrucciones enviadas a la IA (transcripción exacta)
-
 Además, en las preferencias personales del usuario estaban configuradas unas reglas de veracidad para Gemini: declarar la incertidumbre y no inventar fuentes, funciones ni citas. También había reglas de formato para las respuestas sobre Packet Tracer.
 
 ## 9.4 Para qué se usó la IA
