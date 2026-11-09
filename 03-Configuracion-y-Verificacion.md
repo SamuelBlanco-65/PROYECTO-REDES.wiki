@@ -110,8 +110,12 @@ interface FastEthernet0/0
 | PC2 (interno BOG) | `http://www.sslmjp.net` | Bloqueado | ✅ Request Timeout |
 | PC7 (interno MAD) | `https://[2001:1200:EC15:1::10]` | Carga | ✅ Carga |
 | PC7 (interno MAD) | `ping www.sslmjp.net` | Resuelve | ✅ Responde |
-| PC5 (invitado MAD) | `http://` / `https://www.sslmjp.net` | HTTP carga / HTTPS bloqueado | ⚠️ Prueba pendiente de captura (usa las mismas reglas que BOG) |
+ | PC5 (invitado MAD) | `http://www.sslmjp.net` | Carga | ✅ Carga |
+   | PC5 (invitado MAD) | `https://www.sslmjp.net` | Bloqueado | ✅ Request Timeout |
 
+   ![PC5 invitado Madrid - HTTP carga](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/web_pc5_http_ok.jpg)
+
+   ![PC5 invitado Madrid - HTTPS bloqueado](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/web_pc5_https_bloqueado.jpg)
 ```
 R1_BOG# show ipv6 access-list WEB-POLICY
 ```
