@@ -3,9 +3,12 @@
 ## 9.1 Herramienta usada
 - **Gemini** (Google), en la aplicación web, con acceso a vistas del computador y a Cisco Packet Tracer
 - Modelo configurado en la sesión: `Gemini Flash-Lite`.
+- **Claude** (Anthropic), en la aplicación web, para organizar mejor el repositorio y confirmar entregables
+- Modelo configurado en la sesión: `Sonnet 5.5`.
 
 ## 9.2 Enlace a la conversación
 https://share.gemini.google/lSevFgBdrmRw
+https://claude.ai/share/9264d704-9d0c-40ef-a297-868304e4be52
 
 Además, en las preferencias personales del usuario estaban configuradas unas reglas de veracidad para Gemini: declarar la incertidumbre y no inventar fuentes, funciones ni citas. También había reglas de formato para las respuestas sobre Packet Tracer.
 
@@ -31,4 +34,4 @@ Además, en las preferencias personales del usuario estaban configuradas unas re
 
  Aclaraciones
 
-Se utilizó Claude (Anthropic, modelo Claude Sonnet 5.5) como herramienta de apoyo para organizar el repositorio en GitHub y asegurar que todo el contenido del proyecto quedara subido correctamente. En concreto, se usó para descomprimir los archivos del proyecto, crear el commit inicial con los tres integrantes como autores y coautores, y orientar la migración de la wiki
+Se utilizó Claude (Anthropic, modelo Claude Sonnet 5.5) como herramienta de apoyo para organizar el repositorio en GitHub y asegurar que todo el contenido del proyecto quedara subido correctamente. En concreto, se usó para descomprimir los archivos del proyecto, crear el commit inicial con los tres integrantes como autores y coautores, y orientar la migración de la wiki. Ya que, se había creado un repositorio anterior, sin embargo, se tuvieron conflictos con muchos archivos y dificultad de trazabilidad, por lo que se decidió crear un nuevo repositorio migrando todo lo que ya se había hecho.
