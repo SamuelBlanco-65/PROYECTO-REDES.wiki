@@ -26,7 +26,7 @@ Además, en las preferencias personales del usuario estaban configuradas unas re
   - Cada servicio se probó desde los hosts: navegador, `ping`, MIB Browser e *IP Configuration*.
   - Los resultados están en las páginas 3, 4 y 5. Cuando una prueba falló, se buscó la causa y se corrigió. Los casos están en [Retos](06-Retos).
 - **Comandos IOS rechazados:** cuando el simulador devolvió `% Invalid input` (por ejemplo, con `snmptrap`), se cambió el comando por una alternativa válida y se volvió a probar.
-- **Limitaciones declaradas:** lo que no se pudo verificar quedó escrito como limitación (el agente SNMP del 3650 y la prueba pendiente de PC5) y no se presentó como un resultado.
+- **Limitaciones declaradas:** lo que no se pudo verificar quedó escrito como limitación (el agente SNMP del 3650) y no se presentó como un resultado.
 - **Referencias:** son estándares públicos (RFC del IETF e IEEE 802.1Q) y pueden consultarse en rfc-editor.org e ieee.org.
 
  Aclaraciones

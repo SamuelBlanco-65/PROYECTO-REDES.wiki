@@ -56,21 +56,21 @@ El paquete de PC4 llega a R1_BOG por la subinterfaz Fa0/1.20 con encabezado **80
 
 R1 lo enruta en IPv6 hacia Fa0/0, la interfaz de la DMZ.
 
-![PC4 hacia el relay en R1](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_trackerapp_pc4_r1_osi.jpg)
+![PC4 hacia el relay en R1](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_trackerapp_pc4_r1_osi.jpg)
 
 En el detalle de la PDU se ve el segmento **TCP** con **puerto destino 5000** y las banderas PSH+ACK (`0b00011000`). Es un segmento de datos dentro de una conexión ya establecida:
 
-![TCP 5000](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_trackerapp_tcp5000.jpg)
+![TCP 5000](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_trackerapp_tcp5000.jpg)
 
 **2. Relay → Dashboard (sentido DMZ → MAD):**
 
 R1_BOG recibe por Fa0/0 un paquete IPv6 del relay (2001:1200:EC15:1::30) dirigido a PC7 (2001:1200:EB25:50:…). Como el destino se aprendió por OSPFv3 a través de Tunnel1, R1 lo **encapsula en IPv4** (86.106.81.2 → 86.106.81.26) y lo sale por Serial0/0/0:
 
-![6in4](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_tracker_r1_6in4.jpg)
+![6in4](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_tracker_r1_6in4.jpg)
 
 La PDU de salida tiene el protocolo IPv4 **0x32 = ESP**. Es decir, el crypto map cifra la carga útil antes de que entre a Internet:
 
-![ESP](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_tracker_r1_esp.jpg)
+![ESP](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_tracker_r1_esp.jpg)
 
 En R2_ESP ocurre el proceso inverso:
 1. Se descifra el ESP.
@@ -80,7 +80,7 @@ En R2_ESP ocurre el proceso inverso:
 
 En la lista de eventos se ve el recorrido completo PC7 ⇄ SW5 ⇄ MLSW_MAD ⇄ R2_ESP ⇄ ISP_ESP ⇄ ISP_NET ⇄ ISP_BOG ⇄ R1_BOG ⇄ SW_DMZ ⇄ Tracker_Server:
 
-![Lista de eventos](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_tracker_eventlist.jpg)
+![Lista de eventos](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_tracker_eventlist.jpg)
 
 **3. Confirmaciones (sentido inverso):**
 - El relay responde `ACK|seq` a la app.
@@ -110,11 +110,11 @@ El tablero web se abrió desde el **navegador de PC7** en `http://tracker.sslmjp
 - la alerta de permanencia mayor a 60 s en la zona restringida;
 - varias alertas de cambio de "En reposo" a "Alta actividad".
 
-![Bonus web en PC7](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/bonus_web_pc7_alertas_completas.jpg)
+![Bonus web en PC7](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/bonus_web_pc7_alertas_completas.jpg)
 
 Tablero visto desde el propio Tracker_Server, con la alerta de zona:
 
-![Alerta de zona](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/tracker_web_alerta_zona60s.jpg)
+![Alerta de zona](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/tracker_web_alerta_zona60s.jpg)
 
 ## 4.5 Cómo ejecutarlo
 1. Abrir `ProyectoFinal_RCD_Equipo5_final.pkt` y presionar *Fast Forward Time* 2–3 veces para que converjan OSPF, la VPN y DHCP.

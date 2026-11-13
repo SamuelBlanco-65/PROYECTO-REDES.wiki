@@ -113,9 +113,9 @@ interface FastEthernet0/0
  | PC5 (invitado MAD) | `http://www.sslmjp.net` | Carga | ✅ Carga |
    | PC5 (invitado MAD) | `https://www.sslmjp.net` | Bloqueado | ✅ Request Timeout |
 
-   ![PC5 invitado Madrid - HTTP carga](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/web_pc5_http_ok.jpg)
+   ![PC5 invitado Madrid - HTTP carga](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/web_pc5_http_ok.jpg)
 
-   ![PC5 invitado Madrid - HTTPS bloqueado](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/web_pc5_https_bloqueado.jpg)
+   ![PC5 invitado Madrid - HTTPS bloqueado](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/web_pc5_https_bloqueado.jpg)
 ```
 R1_BOG# show ipv6 access-list WEB-POLICY
 ```
@@ -157,10 +157,10 @@ Resultados obtenidos:
 - **Internet:** las adyacencias EIGRP y OSPF quedaron establecidas.
   - **ISP_FL** solo corre OSPF, y aun así aprende las redes que existen únicamente en el dominio EIGRP (86.106.81.0/30, .4/30, .12/30 y .24/30) como **`O E2`**. Las recibe por dos caminos de igual costo: ISP_BOG (.9) e ISP_ESP (.22), los dos puntos de redistribución. Esto confirma que la redistribución EIGRP → OSPF funciona.
 
-    ![show ip route ISP_FL](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/route_isp_fl_redistribucion.jpg)
+    ![show ip route ISP_FL](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/route_isp_fl_redistribucion.jpg)
   - **ISP_NET** participa en ambos dominios: aprende por EIGRP (`D`) los enlaces de los clientes R1 y R2 y por OSPF (`O`) los del triángulo inferior.
 
-    ![show ip route ISP_NET](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/route_isp_net.jpg)
+    ![show ip route ISP_NET](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/route_isp_net.jpg)
 - **Red corporativa:** R1_BOG ve a R2_ESP (router-id 2.2.2.2) en estado **FULL** por Tunnel0 (OSPFv2) y por Tunnel1 (OSPFv3). En la consola aparecen los mensajes `%OSPF-5-ADJCHG ... on Tunnel0 from LOADING to FULL` y `%OSPFv3-5-ADJCHG ... on Tunnel1 ... FULL`.
 
 ## Punto 6 — Migración IPv6 sobre Internet IPv4 y VPN IPsec
@@ -197,15 +197,15 @@ Solo en los routers de borde, R1_BOG y R2_ESP: el crypto map va en la interfaz W
 
 `show crypto ipsec sa` en R1_BOG muestra el SA activo con `#pkts encaps: 4703, #pkts encrypt: 4703, #pkts decaps: 3821, #pkts decrypt: 3821`:
 
-![IPsec SA en R1](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/ipsec_sa_r1.jpg)
+![IPsec SA en R1](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/ipsec_sa_r1.jpg)
 
 Modo Simulación, en R1_BOG: entra un paquete **IPv6** (Tracker_Server → PC7) y sale un paquete **IPv4** 86.106.81.2 → 86.106.81.26, es decir, la encapsulación 6in4:
 
-![6in4 en R1](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_tracker_r1_6in4.jpg)
+![6in4 en R1](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_tracker_r1_6in4.jpg)
 
 Detalle de la PDU de salida: el campo `PRO: 0x32` (50 = **ESP**) confirma que el paquete sale cifrado por IPsec:
 
-![ESP en R1](https://raw.githubusercontent.com/SamuelBlanco-65/Proyecto-Final-RCD-Equipo5/main/capturas/sim_tracker_r1_esp.jpg)
+![ESP en R1](https://raw.githubusercontent.com/SamuelBlanco-65/PROYECTO-REDES/main/capturas/sim_tracker_r1_esp.jpg)
 
 ## Punto 7 — Gestión con SNMP
 
