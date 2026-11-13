@@ -29,3 +29,6 @@ Además, en las preferencias personales del usuario estaban configuradas unas re
 - **Limitaciones declaradas:** lo que no se pudo verificar quedó escrito como limitación (el agente SNMP del 3650 y la prueba pendiente de PC5) y no se presentó como un resultado.
 - **Referencias:** son estándares públicos (RFC del IETF e IEEE 802.1Q) y pueden consultarse en rfc-editor.org e ieee.org.
 
+ Aclaraciones
+
+Se utilizó Claude (Anthropic, modelo Claude Sonnet 5.5) como herramienta de apoyo para organizar el repositorio en GitHub y asegurar que todo el contenido del proyecto quedara subido correctamente. En concreto, se usó para descomprimir los archivos del proyecto, crear el commit inicial con los tres integrantes como autores y coautores, y orientar la migración de la wiki
